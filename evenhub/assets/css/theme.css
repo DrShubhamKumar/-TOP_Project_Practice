@@ -1,0 +1,43 @@
+/* ---------- ROOT VARIABLES ---------- */
+:root{
+  --bg:#ffffff;
+  --fg:#111111;
+  --primary:#ff6600;
+  --secondary:#20c997;
+  --card:#f8f9fa;
+  --hero-bg:linear-gradient(135deg,var(--primary),var(--secondary));
+}
+[data-theme="dark"]{
+  --bg:#121212;
+  --fg:#f1f1f1;
+  --card:#1e1e1e;
+}
+[data-theme="vibrant"]{
+  --primary:#ff3b30;
+  --secondary:#00c7be;
+  --hero-bg:linear-gradient(45deg,#ff3b30,#ff9500);
+}
+[data-theme="elegant"]{
+  --primary:#d4af37;
+  --secondary:#6a0dad;
+  --bg:#fff8f5;
+  --card:#ffffff;
+}
+[data-theme="high-energy"]{
+  --primary:#ff0080;
+  --secondary:#00ff80;
+  --hero-bg:linear-gradient(90deg,#ff0080,#00ff80);
+}
+body{background:var(--bg);color:var(--fg);}
+.navbar-custom{background:var(--hero-bg);}
+.card{background:var(--card);border:none;transition:transform .2s}
+.card:hover{transform:translateY(-5px)}
+.hero-section{background:var(--hero-bg);color:#fff;padding:120px 0}
+/* ---- Grid Desktop / Scroll Mobile ---- */
+@media(min-width:768px){
+  .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax220px,1fr);gap:1.5rem}
+}
+@media(max-width:767px){
+  .product-scroll{display:flex;overflow-x:auto;gap:1rem;padding-bottom:1rem}
+  .product-scroll .card{min-width:160px}
+}
